@@ -288,6 +288,12 @@ footer{margin-top:40px;text-align:center;font-size:11.5px;color:var(--mute);line
 /* 항상 어두운 신비로운 톤 */
 html{color-scheme:dark}
 body{background:radial-gradient(900px 480px at 50% -8%,#1b1740 0,transparent 62%),var(--bg)}
+/* 시간대별 하늘빛: 새벽 · 아침 · 낮 · 밤 */
+body{transition:background-color 1.2s}
+body.tod-dawn{background:radial-gradient(900px 480px at 50% -8%,#123049 0,transparent 62%),radial-gradient(700px 360px at 85% 0%,rgba(40,90,110,.25) 0,transparent 60%),var(--bg)}
+body.tod-morning{background:radial-gradient(900px 480px at 50% -8%,#3a2350 0,transparent 62%),radial-gradient(760px 380px at 20% -4%,rgba(150,90,110,.28) 0,transparent 60%),var(--bg)}
+body.tod-day{background:radial-gradient(1000px 540px at 50% -8%,#27346e 0,transparent 64%),radial-gradient(700px 360px at 80% 0%,rgba(90,110,170,.22) 0,transparent 60%),var(--bg)}
+body.tod-night{background:radial-gradient(900px 480px at 50% -8%,#1b1740 0,transparent 62%),var(--bg)}
 .rtxt,.sum p,.caveat,.desc{text-align:justify;text-justify:inter-word;word-break:keep-all}
 
 /* 좁은 화면(폴드·플립)에서도 읽기 편하게 */
@@ -1882,6 +1888,11 @@ function applyZoom(){
   document.body.appendChild(p); UIZ.f=(p.getBoundingClientRect().left/100)||1; p.remove();
 }
 applyZoom(); let _zt; addEventListener('resize',()=>{clearTimeout(_zt);_zt=setTimeout(applyZoom,150);});
+
+/* 시간대 하늘빛 (정원지기 인사와 같은 기준) */
+function todNow(){ const h=new Date().getHours(); return h<5?'dawn':h<11?'morning':h<17?'day':'night'; }
+function applyTod(){ const t=todNow(), b=document.body; ['dawn','morning','day','night'].forEach(k=>b.classList.toggle('tod-'+k,k===t)); }
+applyTod(); setInterval(applyTod,5*60*1000);
 const DAILY_LOCK=false; /* 점검 중: true로 바꾸면 하루 한 장 잠금 */
 if(DAILY_LOCK){ const n=document.getElementById('dLockNote'); if(n) n.hidden=false; }
 const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
