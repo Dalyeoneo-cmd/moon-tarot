@@ -841,7 +841,7 @@ body.fz2 :is(.rtxt,.sum p,.dexsec p,.tk p,.reads p,#dailyRes p){font-size:15px!i
   <div id="dShow" style="display:none"></div>
   <div class="result" id="dailyRes"></div>
   <p class="hint" style="margin-top:18px">메이저 아르카나 22장 중에서 골라요.</p>
-  <p class="dnote" id="dLockNote" hidden>하루에 한 장만 고를 수 있어요. 자정이 지나면 새 카드로 바뀌어요.</p>
+  <p class="dnote" id="dLockNote" hidden>하루에 한 장만 고를 수 있어요. 새벽 5시가 지나면 새 카드를 고를 수 있어요.</p>
 </section>
 
 <!-- SPREAD -->
@@ -1893,9 +1893,10 @@ applyZoom(); let _zt; addEventListener('resize',()=>{clearTimeout(_zt);_zt=setTi
 function todNow(){ const h=new Date().getHours(); return h<5?'dawn':h<11?'morning':h<17?'day':'night'; }
 function applyTod(){ const t=todNow(), b=document.body; ['dawn','morning','day','night'].forEach(k=>b.classList.toggle('tod-'+k,k===t)); }
 applyTod(); setInterval(applyTod,5*60*1000);
-const DAILY_LOCK=false; /* 점검 중: true로 바꾸면 하루 한 장 잠금 */
+const DAILY_LOCK=true; /* 하루 한 장 잠금: 새벽 5시에 새 카드 */
+const DAY_START=5; const dayNow=()=>new Date(Date.now()-DAY_START*3600e3);
 if(DAILY_LOCK){ const n=document.getElementById('dLockNote'); if(n) n.hidden=false; }
-const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
+const dayKey=()=>{const d=dayNow();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;};
 let _dMem=null;
 const dLoad=()=>{try{const v=JSON.parse(localStorage.getItem(DKEY)||'null'); if(v) return v;}catch(e){} return _dMem;};
 const dSave=v=>{_dMem=v; try{localStorage.setItem(DKEY,JSON.stringify(v));}catch(e){}};
@@ -1930,7 +1931,7 @@ function dShowResult(c,rev,anim){
   if(anim){ setTimeout(()=>el.classList.add('flipped'),500); setTimeout(done,1500); } else { el.classList.add('flipped'); done(); }
 }
 function initDaily(){
-  const d=new Date(); $('#dailyDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+  const d=dayNow(); $('#dailyDate').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
   const res=$('#dailyRes'); res._sb&&res._sb.remove(); res.innerHTML=''; res.classList.remove('show');
   const saved=dLoad();
   if(DAILY_LOCK&&saved&&saved.key===dayKey()){ dShowResult(byId(saved.id),saved.rev,false); return; }
@@ -1951,8 +1952,8 @@ function initDaily(){
   dStop(); const tick=()=>{ if(!dw.drag){ if(Math.abs(dw.vel)>0.004){dw.idx=dClamp(dw.idx+dw.vel);dw.vel*=0.92;dRender();} else {const t=Math.round(dw.idx),dd=t-dw.idx; if(Math.abs(dd)>0.002){dw.idx+=dd*0.22;dRender();}} } dw.raf=requestAnimationFrame(tick); };
   dw.raf=requestAnimationFrame(tick);
 }
-/* 자정이 지나면 새 카드 */
-(function midnight(){ const n=new Date(), t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2)-n;
+/* 새벽 5시가 지나면 새 카드 */
+(function midnight(){ const n=new Date(); let nx=new Date(n.getFullYear(),n.getMonth(),n.getDate(),DAY_START,0,2); if(nx<=n) nx=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,DAY_START,0,2); const t=nx-n;
   setTimeout(()=>{ const v=document.getElementById('daily'); if(v&&v.classList.contains('on')) initDaily(); midnight(); },t); })();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState!=='visible') return; const v=document.getElementById('daily'); const sv=dLoad();
   if(v&&v.classList.contains('on')&&sv&&sv.key!==dayKey()) initDaily(); });
@@ -2237,7 +2238,7 @@ function openHelp(){
   ov.innerHTML=`<div class="dexbox helpbox"><button class="dexx" aria-label="닫기">✕</button>
     <h3>정원 안내</h3><p class="hsub">달의 정원 타로를 이렇게 즐겨 보세요</p>
     <div class="dexsec"><b>네 가지 길</b>
-      <p><em>오늘의 한 장</em> 메이저 카드 22장 중 한 장을 골라 오늘의 기운과 조언을 읽어요. ${DAILY_LOCK?'하루에 한 장이고, 자정이 지나면 새 카드를 고를 수 있어요.':'마음이 끌릴 때마다 한 장씩 골라 볼 수 있어요.'}</p>
+      <p><em>오늘의 한 장</em> 메이저 카드 22장 중 한 장을 골라 오늘의 기운과 조언을 읽어요. ${DAILY_LOCK?'하루에 한 장이고, 새벽 5시가 지나면 새 카드를 고를 수 있어요.':'마음이 끌릴 때마다 한 장씩 골라 볼 수 있어요.'}</p>
       <p><em>스프레드</em> 정원지기와 이야기를 나누며 주제와 배열을 고르고, 여러 장의 카드로 고민을 깊이 들여다봐요.</p>
       <p><em>달빛 길</em> 여섯 장면에서 마음이 가는 선택을 하면, 내 걸음과 닮은 카드 두 장을 찾아 줘요.</p>
       <p><em>카드 도감</em> 78장 카드의 뜻과 그림 속 상징을 천천히 읽어요. 만난 카드에는 만난 날짜가 남아요.</p></div>
