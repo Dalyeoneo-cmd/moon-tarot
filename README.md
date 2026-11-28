@@ -2,12 +2,22 @@
 
 달빛 아래 정원을 거닐며 내 마음에 말을 거는 타로.
 
+![달의 정원 타로 미리보기](screenshots/preview.jpg)
+
 - **오늘의 한 장**: 메이저 아르카나 22장 중 한 장의 메시지
 - **스프레드 운세**: 고민을 심고, 정원지기와 함께 여러 장으로 깊게 읽기
 - **달빛 길**: 여섯 번의 선택으로 나와 닮은 카드 찾기
 - **카드 도감**: 78장의 뜻과 그림 속 상징
 
 바로 열기 → https://dalyeoneo-cmd.github.io/moon-tarot/
+
+## 화면 둘러보기
+
+| 첫 화면 | 정원지기와의 대화 | 카드 펼치기 |
+|:---:|:---:|:---:|
+| <img src="screenshots/home.jpg" width="240"> | <img src="screenshots/spread-keeper.jpg" width="240"> | <img src="screenshots/spread-cards.jpg" width="240"> |
+| **종합 해석** | **오늘의 한 장** | **달빛 길 결과** |
+| <img src="screenshots/spread-reading.jpg" width="240"> | <img src="screenshots/daily.jpg" width="240"> | <img src="screenshots/moonlight-path.jpg" width="240"> |
 
 휴대폰과 태블릿에 맞춰 만들었어요. 로그인 없이 쓸 수 있고, 적은 고민은 어디에도 저장되거나 보내지지 않아요.
 
