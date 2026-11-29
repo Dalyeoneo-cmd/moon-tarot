@@ -45,13 +45,13 @@ h1,h2,h3{font-weight:700;margin:0}
 .sub{text-align:center;color:var(--mute);font-size:12.5px;margin:6px 0 26px}
 .menu{display:grid;gap:12px}
 .menu button{all:unset;cursor:pointer;display:block;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
-.menu button:hover,.menu button:focus-visible{border-color:var(--gold);background:rgba(230,200,122,.08)}
+.menu button:focus-visible{border-color:var(--gold);background:rgba(230,200,122,.08)}@media (hover:hover) and (pointer:fine){.menu button:hover{border-color:var(--gold);background:rgba(230,200,122,.08)}}
 .menu b{display:block;font-size:20px;color:var(--gold)}
 .menu span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .note{margin-top:28px;font-size:11px;color:var(--mute);text-align:center;line-height:1.6}
 .sndhint{box-sizing:border-box;display:flex;align-items:center;width:100%;margin:0 0 14px;padding:0;border:1px solid rgba(232,212,160,.22);border-radius:12px;background:rgba(232,212,160,.06);color:var(--mute);font-size:12.5px;line-height:1.5;text-align:center;cursor:pointer}.sndhint[hidden]{display:none}.shmain{all:unset;flex:1;padding:9px 4px 9px 12px;text-align:center;cursor:pointer}.shx{all:unset;cursor:pointer;padding:9px 12px;color:var(--mute);opacity:.7;font-size:12px}.sndhint span{color:#e8d4a0;margin-right:2px}.sndhint b{font-weight:400;color:#e8d4a0}
 .back{all:unset;cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0;display:inline-block;margin-bottom:10px}
-.back:hover{color:var(--gold)}
+@media (hover:hover) and (pointer:fine){.back:hover{color:var(--gold)}}
 .vtitle{text-align:center;font-size:25px;color:var(--gold)}
 .vsub{text-align:center;color:var(--mute);font-size:12px;margin:4px 0 20px}
 
@@ -88,7 +88,7 @@ h1,h2,h3{font-weight:700;margin:0}
 .rtxt{margin:0;font-size:12px;line-height:1.75}.rtxt.tc{margin-top:6px;color:var(--mute)}
 .pos{font-size:12px;color:var(--gold2);letter-spacing:.08em;margin-bottom:4px}
 .btn{all:unset;cursor:pointer;display:block;margin:20px auto 0;padding:10px 22px;border:1px solid var(--gold2);border-radius:99px;color:var(--gold);font-size:14px;text-align:center}
-.btn:hover,.btn:focus-visible{background:rgba(230,200,122,.1)}
+.btn:focus-visible{background:rgba(230,200,122,.1)}@media (hover:hover) and (pointer:fine){.btn:hover{background:rgba(230,200,122,.1)}}
 
 /* spread */
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
@@ -97,7 +97,7 @@ h1,h2,h3{font-weight:700;margin:0}
 .slot .empty{aspect-ratio:520/900;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;max-width:72px;margin:0 auto}
 .fan{display:flex;gap:0;overflow-x:auto;padding:16px 8px 8px;margin:10px -18px 0;scroll-snap-type:x proximity}
 .fan .fc{flex:0 0 46px;margin-right:-26px;transition:transform .2s;scroll-snap-align:center}
-.fan .fc:hover{transform:translateY(-8px)}
+@media (hover:hover) and (pointer:fine){.fan .fc:hover{transform:translateY(-8px)}}
 .fan .fc.used{opacity:.15;pointer-events:none}
 .fan .fc .card{width:70px;margin:0}
 .fan .fc .card .face{pointer-events:none}
@@ -112,7 +112,7 @@ h1,h2,h3{font-weight:700;margin:0}
 .stext{font-size:14px;margin:10px 0 18px;white-space:pre-line}
 .choices{display:grid;gap:10px}
 .choices button{all:unset;cursor:pointer;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;background:rgba(255,255,255,.03)}
-.choices button:hover,.choices button:focus-visible{border-color:var(--gold);background:rgba(230,200,122,.09)}
+.choices button:focus-visible{border-color:var(--gold);background:rgba(230,200,122,.09)}@media (hover:hover) and (pointer:fine){.choices button:hover{border-color:var(--gold);background:rgba(230,200,122,.09)}}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;max-width:300px;margin-left:auto;margin-right:auto}
 .twin .card{width:100%}
 .twin p{text-align:center;font-size:12.5px;color:var(--mute);margin:6px 0 0}
@@ -222,12 +222,13 @@ html,body{line-height:1.75}
 /* ===== 차분한 톤으로 정리 (장식 줄임) ===== */
 :root{--gold:#d2b77d;--gold2:#a58f62;--line:rgba(255,255,255,.13);--mute:#a6a6b4;--bg:#0e1017;--ink:#ebe9e2}
 body{background:var(--bg)}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
 .stars{display:none}
 .title,.sub{text-align:left}.title{font-size:30px;letter-spacing:0}.logo{margin:6px 0 12px;width:44px;height:44px}
 .vtitle,.vsub{text-align:left}.vtitle{font-size:24px}
 .menu{gap:0;border-top:1px solid var(--line)}
 .menu button{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 28px 18px 2px}
-.menu button:hover,.menu button:focus-visible{background:rgba(255,255,255,.04)}
+.menu button:focus-visible{background:rgba(255,255,255,.04)}@media (hover:hover) and (pointer:fine){.menu button:hover{background:rgba(255,255,255,.04)}}
 .menu b{font-size:20px;color:var(--ink)}
 .menu span{color:var(--mute)}
 .menu button::after{right:4px;color:var(--mute)}
@@ -247,9 +248,9 @@ body{background:var(--bg)}
 .glab{color:var(--mute);margin:18px 0 10px}
 .fld textarea{border-radius:6px;background:transparent}
 .btn{box-sizing:border-box;background:var(--gold);color:#14161f;border:0;border-radius:8px;font-weight:700;padding:13px 28px;font-size:14px;width:100%;max-width:none}
-.btn:hover,.btn:focus-visible{background:#e0c78d}
+.btn:focus-visible{background:#e0c78d}@media (hover:hover) and (pointer:fine){.btn:hover{background:#e0c78d}}
 .btn.alt{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:400}
-.btn.alt:hover{background:rgba(255,255,255,.05)}
+@media (hover:hover) and (pointer:fine){.btn.alt:hover{background:rgba(255,255,255,.05)}}
 .result{border-radius:8px;background:rgba(255,255,255,.02)}
 .det{border-radius:6px;background:none}
 .result>.pos:first-child{font-size:16px;color:var(--ink)}
@@ -264,7 +265,7 @@ body{background:var(--bg)}
 .back-face{border:1px solid var(--gold2);box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 0 0 5px #0f1430,inset 0 0 0 6px var(--line)}
 .cimg{box-shadow:0 2px 6px rgba(0,0,0,.4)}
 #zoom img{box-shadow:none}
-.back,.back:hover{color:var(--mute)}
+.back{color:var(--mute)}@media (hover:hover) and (pointer:fine){.back:hover{color:var(--mute)}}
 footer{margin-top:40px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.7}
 @media (prefers-reduced-motion:reduce){.card .in,.result,.view.on{transition:none;animation:none}}
 
@@ -416,7 +417,7 @@ body.tod-night{background:radial-gradient(900px 480px at 50% -8%,#1b1740 0,trans
 /* 메인 메뉴 카드 */
 .mcards{display:flex;justify-content:center;gap:14px;margin:22px 0 26px;padding-top:4px}
 .mc{all:unset;box-sizing:border-box;cursor:pointer;width:28%;max-width:108px;text-align:center;transform:translateY(var(--y)) rotate(var(--r));transition:transform .25s;-webkit-tap-highlight-color:transparent}
-.mc:hover,.mc:focus-visible{transform:translateY(calc(var(--y) - 8px)) rotate(var(--r))}
+.mc:focus-visible{transform:translateY(calc(var(--y) - 8px)) rotate(var(--r))}@media (hover:hover) and (pointer:fine){.mc:hover{transform:translateY(calc(var(--y) - 8px)) rotate(var(--r))}}
 .mc:active{transform:translateY(calc(var(--y) - 4px)) rotate(var(--r)) scale(.97)}
 .mcb{display:block;aspect-ratio:100/172;border-radius:7px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 0 1px rgba(217,189,126,.55)}
 .mc:nth-child(2) .mcb{box-shadow:0 12px 28px rgba(0,0,0,.6),0 0 22px rgba(226,199,135,.3),0 0 0 1px rgba(217,189,126,.75)}
@@ -446,7 +447,7 @@ footer .cr{color:var(--gold);font-weight:600}
 .tk-opts.two{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .tk-opts.two button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:9px 8px}
 .tk-opts.two b{font-size:12px;line-height:1.35;word-break:keep-all}
-.tk-opts button:hover,.tk-opts button:focus-visible{background:rgba(226,199,135,.14)}
+.tk-opts button:focus-visible{background:rgba(226,199,135,.14)}@media (hover:hover) and (pointer:fine){.tk-opts button:hover{background:rgba(226,199,135,.14)}}
 .tk-opts b{display:block;font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--gold)}
 .tk-opts small{display:block;font-size:9.5px;color:var(--mute);margin-top:3px;line-height:1.4}
 .tk-in{margin-left:34px;display:flex;flex-direction:column;gap:6px}
@@ -663,7 +664,7 @@ footer{font-size:9px!important;line-height:1.8!important;color:#6f6c78!important
 .dc{position:absolute;left:50%;top:18px;width:68px;margin-left:-34px;transform:translateX(calc(var(--i) * 26px)) rotate(calc(var(--i) * 5deg)) translateY(calc(var(--i) * var(--i) * 2px));transform-origin:50% 140%;
  transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s ease;cursor:pointer}
 .dc .card{width:100%;margin:0;pointer-events:none}
-.dc:hover,.dc:focus-visible{transform:translateX(calc(var(--i) * 26px)) rotate(calc(var(--i) * 5deg)) translateY(calc(var(--i) * var(--i) * 2px - 12px))}
+.dc:focus-visible{transform:translateX(calc(var(--i) * 26px)) rotate(calc(var(--i) * 5deg)) translateY(calc(var(--i) * var(--i) * 2px - 12px))}@media (hover:hover) and (pointer:fine){.dc:hover{transform:translateX(calc(var(--i) * 26px)) rotate(calc(var(--i) * 5deg)) translateY(calc(var(--i) * var(--i) * 2px - 12px))}}
 .dpick.done .dc:not(.chosen){opacity:0;pointer-events:none}
 .dpick.done{height:280px}
 .dc.chosen{transform:translateX(0) rotate(0) translateY(0) scale(1.75);z-index:5;transform-origin:50% 0}
@@ -1893,6 +1894,9 @@ applyZoom(); let _zt; addEventListener('resize',()=>{clearTimeout(_zt);_zt=setTi
 function todNow(){ const h=new Date().getHours(); return h<5?'dawn':h<11?'morning':h<17?'day':'night'; }
 function applyTod(){ const t=todNow(), b=document.body; ['dawn','morning','day','night'].forEach(k=>b.classList.toggle('tod-'+k,k===t)); }
 applyTod(); setInterval(applyTod,5*60*1000);
+
+/* 터치 기기: 누른 버튼의 눌림·포커스 표시가 다음 화면에 남지 않게 */
+document.addEventListener('pointerup',e=>{ if(e.pointerType==='mouse') return; const b=e.target.closest&&e.target.closest('button'); if(b) setTimeout(()=>{ if(document.activeElement===b) b.blur(); },0); },true);
 const DAILY_LOCK=true; /* 하루 한 장 잠금: 새벽 5시에 새 카드 */
 const DAY_START=5; const dayNow=()=>new Date(Date.now()-DAY_START*3600e3);
 if(DAILY_LOCK){ const n=document.getElementById('dLockNote'); if(n) n.hidden=false; }
